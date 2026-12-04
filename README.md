@@ -1,87 +1,87 @@
 # ☀️ SolarReports
 
-Sistema global de reportes de jugadores para **Paper** y redes **BungeeCord / Velocity**, con interfaces gráficas limpias para el staff, soporte nativo para cabezas no-premium mediante **SkinsRestorer v15**, sistema multi-idioma (**ES / EN / PT / FR**), persistencia asíncrona (**SQLite / MySQL** con **HikariCP**) e integración dual con **Discord** (**Webhook** o **Bot interactivo con JDA 5**).
+A global player reporting system for **Paper** and **BungeeCord / Velocity** networks, featuring clean staff GUIs, native non-premium player head textures via **SkinsRestorer v15**, multi-language support (**ES / EN / PT / FR**), asynchronous persistence (**SQLite / MySQL** with **HikariCP**), and dual **Discord** integration (**Webhook** or **Interactive JDA 5 Bot**).
 
 ---
 
-## 📋 Tabla de Contenidos
+## 📋 Table of Contents
 
-- [Características Principales](#-características-principales)
-- [Requisitos y Dependencias](#-requisitos-y-dependencias)
-- [Instalación y Compilación](#-instalación-y-compilación)
-- [Comandos y Uso](#-comandos-y-uso)
-- [Permisos](#-permisos)
-- [Interfaces Gráficas (GUIs)](#-interfaces-gráficas-guis)
-- [Prioridades, Escalado y Clasificación](#-prioridades-escalado-y-clasificación)
-- [Integración Cross-Server (BungeeCord / Velocity)](#-integración-cross-server-bungeecord--velocity)
-- [Integración con Discord](#-integración-con-discord)
-- [Soporte de Skins (SkinsRestorer v15)](#-soporte-de-skins-skinsrestorer-v15)
-- [Sistema Multi-Idioma (i18n)](#-sistema-multi-idioma-i18n)
-- [Base de Datos](#-base-de-datos)
-- [Configuración (`config.yml`)](#-configuración-configyml)
-- [Arquitectura del Proyecto](#-arquitectura-del-proyecto)
-
----
-
-## ✨ Características Principales
-
-- **Panel de Moderación completo en GUI (5 menús):**
-  - **Cola principal con vista dual:** alterna con un clic entre **Vista de Jugadores (Cabezas)** (agrupada por jugador reportado) y **Vista de Libros** (todos los reportes individuales).
-  - **Gestión de Usuario:** resumen del jugador, historial completo en libros, teletransporte directo/cross-server, inspección del último reporte y resolución masiva (*Resolver Todos*).
-  - **Detalle del Reporte:** reclamar/atender, cambiar estado (`OPEN`, `WAITING`, `IN_PROGRESS`, `DONE`, `ARCHIVED`), cambiar prioridad, teletransportarse, añadir/leer comentarios internos y eliminar.
-  - **Menú de Cierre con Motivo:** presets (*Verificado / Sancionado*, *Reporte Falso*, *Evidencia Insuficiente*) o motivo personalizado desde el chat.
-- **Ordenamiento y Filtros Avanzados:**
-  - Ordena por **Más recientes**, **Más antiguos**, **Prioridad** o **Más reportes en 24h**.
-  - Filtra por **Tipo de Ofensa** (`CHEATING`, `TOXICITY`, `SPAM`, `GRIEFING`, `SCAMMING`, `EXPLOITING`, `OTHER`).
-  - Filtra por **Estado / Cola** (`COLA ACTIVA`, `OPEN`, `WAITING`, `IN_PROGRESS`, `DONE`, `ARCHIVED`, `TODOS`).
-- **Alertas Interactivas en Tiempo Real:**
-  - Notificaciones en chat para el staff con *tooltip* (hover) detallado y clic directo para abrir `/report inspect <id>`.
-  - Notificaciones configurables por miembro del staff (`/report toggle` o botón en la GUI) persistidas en base de datos.
-  - Sonidos configurables para nuevos reportes, clics en GUI, cambios de estado y errores.
-- **Prioridades y Escalado Automático:**
-  - Asignación automática de prioridad según permisos del reportador (`solarreports.priority.*`).
-  - Escalado automático a `HIGH` o `URGENT` según la cantidad de reportes recibidos por un jugador en las últimas 24 horas.
-- **Clasificación Automática de Ofensas:**
-  - Detecta automáticamente la categoría de la infracción mediante palabras clave configurables en `config.yml`.
-- **Protecciones Anti-Abuso:**
-  - Cooldown configurable entre reportes.
-  - Protección contra reportes duplicados al mismo jugador dentro de una ventana de tiempo.
-  - Validación de longitud mínima y máxima de razón.
-  - Protección opcional para evitar auto-reportes y reportes hacia jugadores con `solarreports.bypass`.
-  - Soporte opcional para reportar jugadores desconectados (en caché local o conectados en otro servidor de la red).
-- **Red Global (BungeeCord / Velocity):**
-  - Detección automática del nombre del servidor (`GetServer`).
-  - Sincronización periódica de la lista global de jugadores conectados (`PlayerList ALL`) para autocompletado de `/report` y `/report history`.
-  - Difusión instantánea de nuevos reportes y cambios de estado a todo el staff de la red.
-  - Teletransporte cross-server automático al servidor y ubicación del jugador reportado.
-- **Integración con Discord:**
-  - **Modo Webhook:** embeds enriquecidos sin necesidad de configurar un bot.
-  - **Modo Bot Interactivo (JDA 5):** embeds actualizados en tiempo real con botones localizados (*En Espera*, *En Progreso*, *Cerrar*, *Archivar*, *Eliminar*) y restricción opcional por rol de staff.
-- **Cabezas de Jugadores (Online y No-Premium):**
-  - Integración asíncrona con **SkinsRestorer v15** y respaldo con la API de perfiles de Paper, además de caché en memoria de 15 minutos para abrir las GUIs sin lag.
-- **Multi-Idioma Nativo (ES, EN, PT, FR):**
-  - Detección automática del idioma del cliente de Minecraft.
-  - Selector de idioma en un clic desde la GUI o con `/report lang <idioma>`.
-  - Soporta códigos de color legacy (`&c&l`, `&#FF5555`) y **MiniMessage** (`<red><bold>`, `<gradient:...>`).
-  - Permite silenciar cualquier mensaje dejándolo vacío (`""`).
-- **22 Feature Toggles granulares:**
-  - Activa o desactiva prácticamente cualquier funcionalidad desde la sección `features:` de `config.yml`.
+- [Key Features](#-key-features)
+- [Requirements & Dependencies](#-requirements--dependencies)
+- [Building & Installation](#-building--installation)
+- [Commands & Usage](#-commands--usage)
+- [Permissions](#-permissions)
+- [Staff GUIs](#-staff-guis)
+- [Priorities, Escalation & Offense Classification](#-priorities-escalation--offense-classification)
+- [Cross-Server Sync (BungeeCord / Velocity)](#-cross-server-sync-bungeecord--velocity)
+- [Discord Integration](#-discord-integration)
+- [Skin Support (SkinsRestorer v15)](#-skin-support-skinsrestorer-v15)
+- [Multi-Language System (i18n)](#-multi-language-system-i18n)
+- [Database](#-database)
+- [Configuration (`config.yml`)](#-configuration-configyml)
+- [Project Architecture](#-project-architecture)
 
 ---
 
-## 📦 Requisitos y Dependencias
+## ✨ Key Features
 
-| Componente | Versión / Detalle |
+- **Complete Staff GUI Suite (5 menus):**
+  - **Dual-View Main Queue:** toggle with one click between **Players View (Heads)** (grouped by reported player) and **All Reports View (Books)** (individual reports).
+  - **User Management:** player summary, complete report history as books, local/cross-server teleportation, quick latest-report inspection, and bulk resolution (*Resolve All*).
+  - **Report Detail:** claim/handle, change status (`OPEN`, `WAITING`, `IN_PROGRESS`, `DONE`, `ARCHIVED`), cycle priority, teleport to reported player, add/read internal staff comments, and delete.
+  - **Close With Reason Menu:** preset outcomes (*Verified / Struck Out*, *False Report*, *Insufficient Evidence*) or a custom reason entered via chat.
+- **Advanced Sorting & Filtering:**
+  - Sort by **Newest**, **Oldest**, **Priority**, or **Most Reports (24h)**.
+  - Filter by **Offense Category** (`CHEATING`, `TOXICITY`, `SPAM`, `GRIEFING`, `SCAMMING`, `EXPLOITING`, `OTHER`).
+  - Filter by **Queue / Status** (`ACTIVE QUEUE`, `OPEN`, `WAITING`, `IN_PROGRESS`, `DONE`, `ARCHIVED`, `ALL`).
+- **Real-Time Interactive Alerts:**
+  - Staff chat alerts with detailed hover tooltips and one-click inspection (`/report inspect <id>`).
+  - Per-staff notification toggle (`/report toggle` or GUI button) persisted in the database.
+  - Configurable sound effects for new reports, GUI clicks, status changes, and errors.
+- **Priorities & Automatic Escalation:**
+  - Automatic priority assignment based on reporter permissions (`solarreports.priority.*`).
+  - Automatic escalation to `HIGH` or `URGENT` when a player crosses 24-hour report count thresholds.
+- **Automatic Offense Classification:**
+  - Classifies incoming report reasons automatically using configurable keyword lists in `config.yml`.
+- **Anti-Abuse Protections:**
+  - Configurable report cooldown.
+  - Duplicate report protection against the same target within a configurable time window.
+  - Configurable minimum and maximum reason length.
+  - Optional self-report prevention and protection for players with `solarreports.bypass`.
+  - Optional offline and cross-server player reporting (cached offline players or players online on other network servers).
+- **Cross-Server Network Support (BungeeCord / Velocity):**
+  - Automatic server name detection (`GetServer`).
+  - Periodic global online player list synchronization (`PlayerList ALL`) for `/report` and `/report history` tab completion.
+  - Real-time broadcast of new reports and status updates to staff across all servers.
+  - Automatic cross-server staff teleportation to the reported player's server and location.
+- **Discord Integration:**
+  - **Webhook Mode:** lightweight rich embeds with zero bot setup.
+  - **Interactive Bot Mode (JDA 5):** live-updated embeds with localized action buttons (*Set as Waiting*, *Set as In Progress*, *Close*, *Archive*, *Delete*) and optional staff role restriction.
+- **Player Head Skins (Online & Non-Premium):**
+  - Asynchronous **SkinsRestorer v15** support with Paper profile completion fallback and a 15-minute in-memory cache so GUIs open instantly with zero lag.
+- **Native Multi-Language (ES, EN, PT, FR):**
+  - Automatic Minecraft client locale detection.
+  - One-click language switcher inside the GUI or via `/report lang <code>`.
+  - Supports both legacy color codes (`&c&l`, `&#FF5555`) and **MiniMessage** (`<red><bold>`, `<gradient:...>`).
+  - Leave any message blank (`""`) to silence it completely.
+- **22 Granular Feature Toggles:**
+  - Enable or disable nearly any plugin feature directly under `features:` in `config.yml`.
+
+---
+
+## 📦 Requirements & Dependencies
+
+| Component | Version / Details |
 | --- | --- |
 | **Java** | Java 25 |
-| **Servidor** | Paper `26.3+` (API `26.3`) |
-| **Compilación** | Apache Maven |
-| **Proxy (Opcional)** | BungeeCord o Velocity (con `bungee-plugin-message-channel` habilitado) |
-| **Skins (Opcional)** | SkinsRestorer `15.12.6+` (`softdepend`) |
+| **Server** | Paper `26.3+` (API `26.3`) |
+| **Build Tool** | Apache Maven |
+| **Proxy (Optional)** | BungeeCord or Velocity (with `bungee-plugin-message-channel` enabled) |
+| **Skins (Optional)** | SkinsRestorer `15.12.6+` (`softdepend`) |
 
-### Librerías gestionadas en tiempo de ejecución (`plugin.yml`)
+### Runtime Libraries (`plugin.yml`)
 
-Paper descarga y carga automáticamente estas dependencias sin inflar el `.jar`:
+Paper automatically downloads and loads these dependencies at runtime, keeping the compiled JAR lightweight:
 
 - `com.zaxxer:HikariCP:6.2.1`
 - `org.xerial:sqlite-jdbc:3.47.2.0`
@@ -90,9 +90,9 @@ Paper descarga y carga automáticamente estas dependencias sin inflar el `.jar`:
 
 ---
 
-## 🚀 Instalación y Compilación
+## 🚀 Building & Installation
 
-### Compilar desde el código fuente
+### Build from Source
 
 ```bash
 git clone https://github.com/haroldrodass/SolarReports.git
@@ -100,303 +100,303 @@ cd SolarReports
 mvn clean package
 ```
 
-El archivo compilado se generará en `target/SolarReports-1.0.0.jar`.
+The compiled plugin JAR will be generated at `target/SolarReports-1.0.0.jar`.
 
-### Despliegue en el servidor
+### Server Setup
 
-1. Copia `SolarReports-1.0.0.jar` en la carpeta `plugins/` de cada servidor Paper.
-2. Inicia el servidor una vez para generar `plugins/SolarReports/config.yml` y `plugins/SolarReports/messages/{es,en,pt,fr}.yml`.
-3. Configura el almacenamiento:
-   - **Servidor único:** deja `storage.type: "SQLITE"` (valor por defecto).
-   - **Red BungeeCord / Velocity:** configura `storage.type: "MYSQL"` apuntando a la misma base de datos en todos los servidores y activa `bungee.enabled: true`.
-4. (Opcional) Configura tu Webhook o Bot de Discord en `config.yml`.
-5. Aplica los cambios con `/report reload` o reiniciando el servidor.
+1. Drop `SolarReports-1.0.0.jar` into the `plugins/` directory of each Paper server.
+2. Start the server once to generate `plugins/SolarReports/config.yml` and `plugins/SolarReports/messages/{es,en,pt,fr}.yml`.
+3. Configure storage:
+   - **Single server:** keep `storage.type: "SQLITE"` (default).
+   - **BungeeCord / Velocity network:** set `storage.type: "MYSQL"` pointing to the same shared database on every server and keep `bungee.enabled: true`.
+4. *(Optional)* Configure your Discord Webhook or Bot credentials in `config.yml`.
+5. Apply changes with `/report reload` or by restarting the server.
 
 ---
 
-## 💬 Comandos y Uso
+## 💬 Commands & Usage
 
-Comando principal: `/report` — Aliases: `/reports`, `/rep`
+Main command: `/report` — Aliases: `/reports`, `/rep`
 
-| Comando | Descripción | Permiso |
+| Command | Description | Permission |
 | --- | --- | --- |
-| `/report <jugador> <razón>` | Envía un reporte contra un jugador (local, en otro servidor de la red o en caché offline). | `solarreports.report` |
-| `/report` | Abre la GUI principal de la cola de reportes (si es staff); muestra el uso a jugadores normales. | `solarreports.staff` |
-| `/report inspect <id>` | Abre directamente la GUI de detalle del reporte `#<id>` (también se ejecuta al hacer clic en una alerta del chat). | `solarreports.staff` |
-| `/report history <jugador>` | Abre la GUI de gestión e historial de reportes del jugador indicado. | `solarreports.staff` |
-| `/report toggle` | Activa o desactiva las notificaciones de reportes en chat para el staff. | `solarreports.toggle` |
-| `/report lang <es\|en\|pt\|fr>` | Cambia tu idioma personal en mensajes y GUIs (también admite `/report language`). | *(Sin permiso especial)* |
-| `/report reload` | Recarga `config.yml`, archivos de idioma, formato de fechas y servicio de Discord. | `solarreports.admin` |
+| `/report <player> <reason>` | Submits a report against a player (local, on another network server, or cached offline). | `solarreports.report` |
+| `/report` | Opens the staff Reports GUI; shows command usage to regular players. | `solarreports.staff` |
+| `/report inspect <id>` | Opens the Report Detail GUI for report `#<id>` (also triggered by clicking chat alerts). | `solarreports.staff` |
+| `/report history <player>` | Opens the User Management & Report History GUI for the specified player. | `solarreports.staff` |
+| `/report toggle` | Toggles real-time report chat alerts on or off for the staff member. | `solarreports.toggle` |
+| `/report lang <es\|en\|pt\|fr>` | Switches your personal UI and chat language (also accepts `/report language`). | *(None required)* |
+| `/report reload` | Reloads `config.yml`, language files, date format, and the Discord service. | `solarreports.admin` |
 
-### Autocompletado (Tab-Complete)
+### Tab Completion
 
-- **1er argumento:** sugiere subcomandos disponibles según permisos (`toggle`, `history`, `reload`, `lang`), jugadores conectados localmente y jugadores conectados en toda la red BungeeCord.
-- **2do argumento:** sugiere idiomas (`es`, `en`, `pt`, `fr`) para `lang`, jugadores locales/globales para `history`, o razones predefinidas (`reports.preset-reasons`) al reportar.
+- **1st argument:** suggests permitted subcommands (`toggle`, `history`, `reload`, `lang`), locally online players, and globally online BungeeCord players.
+- **2nd argument:** suggests language codes (`es`, `en`, `pt`, `fr`) for `lang`, local/global players for `history`, or preset reasons (`reports.preset-reasons`) when reporting a player.
 
 ---
 
-## 🔐 Permisos
+## 🔐 Permissions
 
-| Permiso | Descripción | Por defecto |
+| Permission | Description | Default |
 | --- | --- | --- |
-| `solarreports.report` | Permite a los jugadores enviar reportes. | `true` |
-| `solarreports.staff` | Permite abrir la GUI de reportes, inspeccionar reportes y consultar historiales. | `op` |
-| `solarreports.notify` | Permite recibir alertas en tiempo real de nuevos reportes y cambios de estado. | `op` |
-| `solarreports.toggle` | Permite activar/desactivar notificaciones propias. | `op` |
-| `solarreports.manage` | Permite reclamar reportes, cambiar estado/prioridad, cerrar reportes, resolver en masa y añadir comentarios. | `op` |
-| `solarreports.delete` | Permite eliminar reportes permanentemente. | `op` |
-| `solarreports.teleport` | Permite teletransportarse al jugador reportado (local o cross-server). | `op` |
-| `solarreports.bypass` | Ignora cooldown y protección de duplicados; además protege de ser reportado si `protect-bypass-players: true`. | `op` |
-| `solarreports.admin` | Permite recargar la configuración y reportar a jugadores protegidos. | `op` |
-| `solarreports.priority.low` | Asigna prioridad `LOW` a los reportes enviados por este jugador. | `false` |
-| `solarreports.priority.normal` | Asigna prioridad `NORMAL` a los reportes enviados por este jugador. | `false` |
-| `solarreports.priority.high` | Asigna prioridad `HIGH` a los reportes enviados por este jugador (ej. VIP / Media). | `false` |
-| `solarreports.priority.urgent` | Asigna prioridad `URGENT` a los reportes enviados por este jugador. | `false` |
-| `solarreports.*` | Otorga todos los permisos administrativos y de uso de SolarReports. | `op` |
+| `solarreports.report` | Allows players to submit reports. | `true` |
+| `solarreports.staff` | Allows staff to open the Reports GUI, inspect reports, and view player history. | `op` |
+| `solarreports.notify` | Allows staff to receive real-time new report and status update alerts. | `op` |
+| `solarreports.toggle` | Allows staff to toggle their report notifications on or off. | `op` |
+| `solarreports.manage` | Allows staff to claim reports, change status/priority, close reports, bulk-resolve, and add comments. | `op` |
+| `solarreports.delete` | Allows staff to permanently delete reports. | `op` |
+| `solarreports.teleport` | Allows staff to teleport to reported players (same server or cross-server). | `op` |
+| `solarreports.bypass` | Bypasses cooldowns and duplicate checks; protects from being reported if `protect-bypass-players: true`. | `op` |
+| `solarreports.admin` | Allows reloading configuration and reporting protected players. | `op` |
+| `solarreports.priority.low` | Assigns `LOW` priority to reports submitted by this player. | `false` |
+| `solarreports.priority.normal` | Assigns `NORMAL` priority to reports submitted by this player. | `false` |
+| `solarreports.priority.high` | Assigns `HIGH` priority to reports submitted by this player (e.g., VIP / Media). | `false` |
+| `solarreports.priority.urgent` | Assigns `URGENT` priority to reports submitted by this player. | `false` |
+| `solarreports.*` | Grants all standard and administrative SolarReports permissions. | `op` |
 
 ---
 
-## 🖥️ Interfaces Gráficas (GUIs)
+## 🖥️ Staff GUIs
 
-El sistema implementa 5 inventarios interactivos con estado de vista recordado por sesión y paginación de 36 elementos por página:
+SolarReports provides 5 interactive menus with per-session view state persistence and pagination (36 items per page):
 
-### 1. Cola Principal de Reportes (`54 slots`)
+### 1. Main Report Queue (`54 slots`)
 
-**Barra superior:**
-- **Slot 0 (`Reloj`):** Cambiar orden (`Más recientes` → `Más antiguos` → `Prioridad` → `Más reportes 24h`).
-- **Slot 1 (`Tolva`):** Filtrar por tipo de ofensa (`TODAS`, `CHEATING`, `TOXICITY`, `SPAM`, `GRIEFING`, `SCAMMING`, `EXPLOITING`, `OTHER`).
-- **Slot 2 (`Catalejo`):** Filtrar por estado (`COLA ACTIVA`, `OPEN`, `WAITING`, `IN_PROGRESS`, `DONE`, `ARCHIVED`, `TODOS`).
-- **Slot 4 (`Estrella del Nether`):** Resumen global (abiertos, en progreso, últimas 24h) y botón de refresco.
-- **Slot 7 (`Patrón de Globo`):** Cambio rápido de idioma (`ES → EN → PT → FR`).
-- **Slot 8 (`Tinte Verde / Gris`):** Activar/desactivar alertas de chat.
+**Top Bar:**
+- **Slot 0 (`Clock`):** Cycle sort mode (`Newest` → `Oldest` → `Priority` → `Most Reports 24h`).
+- **Slot 1 (`Hopper`):** Filter by offense type (`ALL`, `CHEATING`, `TOXICITY`, `SPAM`, `GRIEFING`, `SCAMMING`, `EXPLOITING`, `OTHER`).
+- **Slot 2 (`Spyglass`):** Filter by queue/status (`ACTIVE QUEUE`, `OPEN`, `WAITING`, `IN_PROGRESS`, `DONE`, `ARCHIVED`, `ALL`).
+- **Slot 4 (`Nether Star`):** Global stats overview (Open, In Progress, Last 24h) and page refresh.
+- **Slot 7 (`Globe Banner Pattern`):** One-click language switcher (`ES → EN → PT → FR`).
+- **Slot 8 (`Lime / Gray Dye`):** Toggle staff chat notifications.
 
-**Barra inferior:**
-- **Slot 45 / 53 (`Flechas`):** Página anterior / siguiente.
-- **Slot 49 (`Libro / Cabeza`):** Alternar entre **Vista de Jugadores (Cabezas)** y **Vista de Libros**.
+**Bottom Bar:**
+- **Slots 45 / 53 (`Arrows`):** Previous / Next page.
+- **Slot 49 (`Book / Player Head`):** Switch between **Players View (Heads)** and **All Reports View (Books)**.
 
-**Interacciones:**
-- En **Vista de Jugadores (Cabezas):**
-  - *Clic Izquierdo:* abrir **Gestión del Jugador**.
-  - *Clic Derecho:* abrir **Historial de Reportes (Libros)** del jugador.
-- En **Vista de Libros:**
-  - *Clic Izquierdo:* abrir **Detalle del Reporte**.
-  - *Clic Central:* avanzar al siguiente estado (abre el menú de cierre si pasa a `DONE`).
-  - *Clic Derecho:* eliminar reporte (`solarreports.delete`).
+**Click Actions:**
+- In **Players View (Heads):**
+  - *Left-Click:* open **User Management**.
+  - *Right-Click:* open the player's **Report History (Books)**.
+- In **All Reports View (Books):**
+  - *Left-Click:* open **Report Detail**.
+  - *Middle-Click:* advance to the next status (opens the Close Reason menu when transitioning to `DONE`).
+  - *Right-Click:* delete report (`solarreports.delete`).
 
-### 2. Gestión de Usuario (`45 slots`)
-- **Slot 13:** Cabeza del jugador con conteo 24h, abiertos/totales, último servidor y razones recientes.
-- **Slot 20 (`Perla de Ender`):** Teletransportarse o conectarse vía BungeeCord al servidor del jugador.
-- **Slot 22 (`Libro`):** Ver historial completo de reportes (abiertos y cerrados).
-- **Slot 24 (`Hormigón Verde`):** *Resolver Todos* — marca todos los reportes activos del jugador como `DONE`.
-- **Slot 31 (`Libro y Pluma`):** Acceso rápido al último reporte del jugador.
-- **Slot 36 (`Flecha`):** Volver a la cola principal.
+### 2. User Management (`45 slots`)
+- **Slot 13:** Reported player's head showing 24h count, open/total reports, last server, and recent reasons.
+- **Slot 20 (`Ender Pearl`):** Teleport directly or connect automatically via BungeeCord.
+- **Slot 22 (`Book`):** View complete report history (open and closed reports as books).
+- **Slot 24 (`Lime Concrete`):** *Resolve All* — marks all open/active reports for the player as `DONE`.
+- **Slot 31 (`Writable Book`):** Quick inspect the player's latest report.
+- **Slot 36 (`Arrow`):** Back to the main queue.
 
-### 3. Historial del Jugador como Libros (`54 slots`)
-- Muestra hasta 250 reportes del jugador ordenados por fecha descendente, con paginación y las mismas acciones rápidas por libro.
+### 3. Player Report History as Books (`54 slots`)
+- Displays up to 250 reports for a specific player ordered newest-first, with pagination and book quick-actions.
 
-### 4. Detalle del Reporte (`45 slots`)
-- **Slot 13:** Cabeza del jugador con metadatos completos del reporte.
-- **Slot 19 (`Etiqueta`):** Reclamar / Atender (asigna al staff como encargado y cambia a `IN_PROGRESS`).
-- **Slot 20 (`Tinte Naranja`):** Marcar `WAITING`.
-- **Slot 21 (`Tinte Amarillo`):** Marcar `IN_PROGRESS`.
-- **Slot 22 (`Tinte Verde`):** Cerrar reporte (abre el menú de motivo de cierre si `close-reasons: true`).
-- **Slot 23 (`Cofre`):** Marcar `ARCHIVED`.
-- **Slot 24 (`Perla de Ender`):** Teletransportar / conectar al jugador reportado.
-- **Slot 25 (`Barrera`):** Eliminar reporte permanentemente.
-- **Slot 29 (`Polvo de Blaze`):** Cambiar prioridad (`LOW → NORMAL → HIGH → URGENT`).
-- **Slot 31 (`Pluma`):** Añadir comentario interno escribiendo en el chat (escribe `cancel` para cancelar; máx. 400 caracteres).
-- **Slot 33 (`Libro Escrito`):** Leer lista cronológica de comentarios internos del staff.
+### 4. Report Detail (`45 slots`)
+- **Slot 13:** Reported player's head with full report metadata.
+- **Slot 19 (`Name Tag`):** Claim / Handle (sets you as handler and changes status to `IN_PROGRESS`).
+- **Slot 20 (`Orange Dye`):** Set status to `WAITING`.
+- **Slot 21 (`Yellow Dye`):** Set status to `IN_PROGRESS`.
+- **Slot 22 (`Lime Dye`):** Close report (opens the Close Reason menu if `close-reasons: true`).
+- **Slot 23 (`Chest`):** Set status to `ARCHIVED`.
+- **Slot 24 (`Ender Pearl`):** Teleport / connect to reported player.
+- **Slot 25 (`Barrier`):** Permanently delete report.
+- **Slot 29 (`Blaze Powder`):** Cycle report priority (`LOW → NORMAL → HIGH → URGENT`).
+- **Slot 31 (`Feather`):** Add an internal staff comment via chat prompt (type `cancel` to abort; max 400 characters).
+- **Slot 33 (`Written Book`):** View all internal staff comments in chronological order.
 
-### 5. Menú de Cierre con Motivo (`27 slots`)
-- **Slot 10:** `Verificado / Sancionado`
-- **Slot 12:** `Reporte Falso`
-- **Slot 14:** `Evidencia Insuficiente`
-- **Slot 16:** `Motivo Personalizado` (solicita el motivo por chat; escribe `cancel` para cancelar; máx. 200 caracteres).
-
----
-
-## 🎯 Prioridades, Escalado y Clasificación
-
-### Niveles de Prioridad
-- `LOW` (peso 1)
-- `NORMAL` (peso 2)
-- `HIGH` (peso 3)
-- `URGENT` (peso 4)
-
-Al crearse un reporte, su prioridad final es el máximo entre:
-1. La prioridad asignada por permiso del reportador (`solarreports.priority.urgent`, `.high`, `.low`, `.normal`) o `reports.priority.default`.
-2. La prioridad escalada según el total de reportes contra ese jugador en las últimas 24 horas (`high-threshold: 3`, `urgent-threshold: 5`).
-
-### Clasificación de Ofensas
-La razón escrita se analiza automáticamente contra las listas de palabras clave definidas en `reports.offense-categories`:
-- `CHEATING`, `TOXICITY`, `SPAM`, `GRIEFING`, `SCAMMING`, `EXPLOITING` y respaldo `OTHER`.
+### 5. Close With Reason Menu (`27 slots`)
+- **Slot 10:** `Verified / Struck Out`
+- **Slot 12:** `False Report`
+- **Slot 14:** `Insufficient Evidence`
+- **Slot 16:** `Custom Reason` (prompts in chat; type `cancel` to abort; max 200 characters).
 
 ---
 
-## 🌐 Integración Cross-Server (BungeeCord / Velocity)
+## 🎯 Priorities, Escalation & Offense Classification
 
-`BungeeBridge` utiliza el canal estándar `BungeeCord` y el subcanal personalizado `SolarReports`:
+### Priority Levels
+- `LOW` (weight 1)
+- `NORMAL` (weight 2)
+- `HIGH` (weight 3)
+- `URGENT` (weight 4)
 
-- **`GetServer`:** detecta automáticamente el nombre real del servidor en la red (reemplazando el valor fallback `server-name`).
-- **`PlayerList ALL`:** refresca cada 10 segundos (`200 ticks`) la lista global de jugadores conectados.
-- **`Forward` → `NEW_REPORT`:** notifica en tiempo real al staff conectado en otros servidores.
-- **`Forward` → `STATUS_UPDATE`:** sincroniza los avisos de cambio de estado en toda la red.
-- **`Forward` → `PENDING_TP` + `Connect`:** envía al miembro del staff al servidor objetivo y, al llegar, lo teletransporta automáticamente a la ubicación del jugador reportado (expira tras 20 segundos si no llega).
+When a report is created, its final priority is the maximum of:
+1. The reporter's permission-based priority (`solarreports.priority.urgent`, `.high`, `.low`, `.normal`) or `reports.priority.default`.
+2. The auto-escalated priority based on how many times the target was reported in the last 24 hours (`high-threshold: 3`, `urgent-threshold: 5`).
 
----
-
-## 🤖 Integración con Discord
-
-Configurable en la sección `discord:` de `config.yml`, con idioma independiente (`discord.language`):
-
-1. **Modo Webhook (`discord.webhook.enabled: true`):**
-   - Envía embeds enriquecidos de forma asíncrona mediante `java.net.http.HttpClient`.
-   - Incluye avatar del jugador (`mc-heads.net`), color según estado, reportador, reportado, servidor, prioridad, tipo de ofensa, conteo 24h, estado y razón.
-2. **Modo Bot Interactivo con JDA 5 (`discord.bot.enabled: true`):**
-   - Publica embeds y guarda el `discord_message_id` en la base de datos.
-   - Actualiza automáticamente el embed cuando cambia el estado, la prioridad, los comentarios o el motivo de cierre desde Minecraft, y elimina el mensaje si se borra el reporte.
-   - Botones interactivos opcionales (`buttons-enabled: true`): **En Espera**, **En Progreso**, **Cerrar (Verificado)**, **Archivar** y **Eliminar**.
-   - Restricción opcional por ID de rol (`staff-role-id`) para controlar quién puede pulsar los botones en Discord.
-   - Las acciones ejecutadas desde Discord notifican al staff conectado en Minecraft y se propagan vía BungeeCord.
+### Offense Classification
+Each report reason is matched case-insensitively against the keyword lists under `reports.offense-categories`:
+- `CHEATING`, `TOXICITY`, `SPAM`, `GRIEFING`, `SCAMMING`, `EXPLOITING`, with fallback to `OTHER`.
 
 ---
 
-## 🧑‍🎨 Soporte de Skins (SkinsRestorer v15)
+## 🌐 Cross-Server Sync (BungeeCord / Velocity)
 
-`SkinService` resuelve las texturas de las cabezas sin bloquear el hilo principal:
+`BungeeBridge` communicates over the standard `BungeeCord` plugin messaging channel using the `SolarReports` subchannel:
 
-1. **Ruta rápida (jugador conectado):** copia directamente el `PlayerProfile` activo del jugador (incluyendo texturas ya aplicadas por SkinsRestorer).
-2. **Caché en memoria:** almacena las texturas resueltas durante **15 minutos**.
-3. **Resolución asíncrona:**
-   - Si **SkinsRestorer v15** está presente y `features.skinsrestorer: true`, consulta `getPlayerStorage().getSkinForPlayer(...)`, `getSkinOfPlayer(...)` y `getSkinStorage().findSkinData(...)`.
-   - Como respaldo para cuentas premium, completa el perfil con `PlayerProfile#complete(true)` de Paper.
-   - Cuando termina, actualiza automáticamente el slot correspondiente si la GUI sigue abierta.
+- **`GetServer`:** auto-detects the current backend server name (overriding the `server-name` fallback).
+- **`PlayerList ALL`:** refreshes the global online player list every 10 seconds (`200 ticks`).
+- **`Forward` → `NEW_REPORT`:** broadcasts new report notifications to staff across all servers.
+- **`Forward` → `STATUS_UPDATE`:** synchronizes status update notifications across the network.
+- **`Forward` → `PENDING_TP` + `Connect`:** switches the staff member to the target server and automatically teleports them to the reported player upon arrival (expires after 20 seconds if the staff member does not arrive).
 
 ---
 
-## 🌍 Sistema Multi-Idioma (i18n)
+## 🤖 Discord Integration
 
-Idiomas incluidos en `src/main/resources/messages/`:
-- `es.yml` — Español (por defecto)
+Configured under `discord:` in `config.yml`, with its own independent language setting (`discord.language`):
+
+1. **Webhook Mode (`discord.webhook.enabled: true`):**
+   - Sends rich embeds asynchronously using `java.net.http.HttpClient`.
+   - Includes the reported player's avatar (`mc-heads.net`), status color, reporter, reported player, server, priority, offense category, 24h count, status, and reason.
+2. **Interactive Bot Mode with JDA 5 (`discord.bot.enabled: true`):**
+   - Posts embeds and stores `discord_message_id` in the database.
+   - Automatically edits the Discord embed whenever status, priority, comments, or close reason changes in-game, and deletes the Discord message when a report is deleted.
+   - Optional localized action buttons (`buttons-enabled: true`): **Set as Waiting**, **Set as In Progress**, **Close (Verified)**, **Archive**, and **Delete**.
+   - Optional role check (`staff-role-id`) to restrict button interactions to staff members.
+   - Actions triggered from Discord notify online Minecraft staff and broadcast via BungeeCord.
+
+---
+
+## 🧑‍🎨 Skin Support (SkinsRestorer v15)
+
+`SkinService` resolves player head textures without blocking the main server thread:
+
+1. **Online Fast Path:** copies the active `PlayerProfile` directly from online players (including textures already applied by SkinsRestorer).
+2. **In-Memory Cache:** caches resolved textures for **15 minutes**.
+3. **Async Resolution:**
+   - When **SkinsRestorer v15** is installed and `features.skinsrestorer: true`, queries `getPlayerStorage().getSkinForPlayer(...)`, `getSkinOfPlayer(...)`, and `getSkinStorage().findSkinData(...)`.
+   - Falls back to Paper's `PlayerProfile#complete(true)` for premium accounts.
+   - Updates the GUI slot live on the main thread as soon as the texture finishes loading.
+
+---
+
+## 🌍 Multi-Language System (i18n)
+
+Bundled language files in `src/main/resources/messages/`:
+- `es.yml` — Spanish (default)
 - `en.yml` — English
-- `pt.yml` — Português
-- `fr.yml` — Français
+- `pt.yml` — Portuguese
+- `fr.yml` — French
 
-**Resolución de idioma por jugador:**
-1. Preferencia manual guardada del jugador (si `features.language-selector: true`).
-2. Idioma del cliente de Minecraft (si `language.auto-detect-client: true` y coincide con `es/en/pt/fr`).
-3. Idioma por defecto configurado en `language.default`.
+**Language resolution order:**
+1. Player's saved manual language preference (if `features.language-selector: true`).
+2. Player's Minecraft client locale (if `language.auto-detect-client: true` and supported).
+3. Server default configured in `language.default`.
 
-**Formato de texto:**
-- Convierte automáticamente códigos legacy (`&0`-`&f`, `&k`-`&r`, `&#RRGGBB`) a etiquetas **MiniMessage**, permitiendo mezclar ambos formatos libremente.
-- Dejar cualquier cadena vacía (`""`) omite el envío de ese mensaje.
-
----
-
-## 🗄️ Base de Datos
-
-Gestionada por `StorageManager` usando **HikariCP** y un pool dedicado de 4 hilos (`SolarReports-DB`) con `CompletableFuture`.
-
-### Motores soportados
-- **SQLite** (`reports.db`, ideal para servidores individuales).
-- **MySQL** (recomendado para redes BungeeCord / Velocity, con pool configurable y caché de prepared statements).
-
-### Tablas y migraciones automáticas
-
-1. **`sr_reports`:** almacena `id`, `reporter_uuid`, `reporter_name`, `reported_uuid`, `reported_name`, `reason`, `offense_type`, `priority`, `server_name`, `status`, `handler_uuid`, `handler_name`, `close_reason`, `closed_at`, `created_at`, `updated_at`, `discord_message_id`.
-2. **`sr_comments`:** almacena comentarios internos (`id`, `report_id`, `author_uuid`, `author_name`, `content`, `created_at`).
-3. **`sr_staff_prefs`:** almacena preferencias por UUID (`uuid`, `notifications_enabled`, `language`).
-
-Incluye creación automática de índices (`idx_sr_reported_created`, `idx_sr_status`, `idx_sr_offense`, `idx_sr_comments_report`) y migraciones seguras de columnas para bases de datos existentes.
+**Text formatting:**
+- Automatically converts legacy color/format codes (`&0`-`&f`, `&k`-`&r`, `&#RRGGBB`) into **MiniMessage** tags, allowing both syntaxes to be mixed seamlessly.
+- Setting any message string to `""` disables sending that message.
 
 ---
 
-## ⚙️ Configuración (`config.yml`)
+## 🗄️ Database
+
+Managed by `StorageManager` with **HikariCP** and a dedicated 4-thread executor (`SolarReports-DB`) returning `CompletableFuture`.
+
+### Supported Engines
+- **SQLite** (`reports.db`, ideal for standalone servers).
+- **MySQL** (recommended for BungeeCord / Velocity networks, with configurable pool size and prepared statement caching).
+
+### Schema & Automatic Migrations
+
+1. **`sr_reports`:** stores `id`, `reporter_uuid`, `reporter_name`, `reported_uuid`, `reported_name`, `reason`, `offense_type`, `priority`, `server_name`, `status`, `handler_uuid`, `handler_name`, `close_reason`, `closed_at`, `created_at`, `updated_at`, and `discord_message_id`.
+2. **`sr_comments`:** stores internal staff notes (`id`, `report_id`, `author_uuid`, `author_name`, `content`, `created_at`).
+3. **`sr_staff_prefs`:** stores per-UUID staff preferences (`uuid`, `notifications_enabled`, `language`).
+
+Indexes (`idx_sr_reported_created`, `idx_sr_status`, `idx_sr_offense`, `idx_sr_comments_report`) and safe column migrations for existing databases are applied automatically on startup.
+
+---
+
+## ⚙️ Configuration (`config.yml`)
 
 ### Feature Toggles (`features.*`)
 
-| Clave | Por defecto | Descripción |
+| Key | Default | Description |
 | --- | --- | --- |
-| `staff-gui` | `true` | Habilita la apertura de la GUI de reportes con `/report`. |
-| `default-view` | `"HEADS"` | Vista inicial de la cola (`HEADS` o `BOOKS`). |
-| `view-mode-toggle` | `true` | Muestra el botón para alternar entre Cabezas y Libros. |
-| `sorting` | `true` | Habilita el botón de ordenamiento. |
-| `offense-filter` | `true` | Habilita el filtro por categoría de ofensa. |
-| `status-filter` | `true` | Habilita el filtro por estado / cola activa. |
-| `stats-refresh-button` | `true` | Muestra el botón de estadísticas globales y refresco. |
-| `language-selector` | `true` | Muestra el selector de idioma en GUI y habilita `/report lang`. |
-| `notification-toggle` | `true` | Permite silenciar/activar alertas con `/report toggle` y en GUI. |
-| `chat-alerts` | `true` | Envía alertas en chat al staff cuando llega un reporte. |
-| `clickable-chat-alerts` | `true` | Hace las alertas clicables con tooltip para abrir el reporte. |
-| `notify-status-updates` | `true` | Notifica en chat cuando cambia el estado de un reporte. |
-| `priorities` | `true` | Activa prioridades, escalado 24h y selector de prioridad. |
-| `close-reasons` | `true` | Activa el menú de cierre con motivo. |
-| `comments` | `true` | Activa los comentarios internos del staff. |
-| `teleport` | `true` | Activa el teletransporte local y cross-server. |
-| `bulk-resolve` | `true` | Activa el botón *Resolver Todos* en Gestión de Usuario. |
-| `allow-offline-reports` | `true` | Permite reportar jugadores offline en caché o en otro servidor. |
-| `skinsrestorer` | `true` | Habilita la resolución de cabezas mediante SkinsRestorer. |
-| `cooldown` | `true` | Activa el tiempo de espera entre reportes. |
-| `duplicate-protection` | `true` | Evita reportes repetidos al mismo jugador en un intervalo. |
-| `preset-reasons-tab` | `true` | Sugiere razones predefinidas en el autocompletado. |
+| `staff-gui` | `true` | Allows staff to open the Reports GUI with `/report`. |
+| `default-view` | `"HEADS"` | Initial queue view mode (`HEADS` or `BOOKS`). |
+| `view-mode-toggle` | `true` | Shows the Heads ↔ Books view toggle button. |
+| `sorting` | `true` | Enables the queue sorting button. |
+| `offense-filter` | `true` | Enables filtering by offense category. |
+| `status-filter` | `true` | Enables filtering by queue/status. |
+| `stats-refresh-button` | `true` | Displays the Global Overview & Refresh button. |
+| `language-selector` | `true` | Shows the one-click language button and enables `/report lang`. |
+| `notification-toggle` | `true` | Enables `/report toggle` and the GUI notification button. |
+| `chat-alerts` | `true` | Sends chat alerts to online staff on new reports. |
+| `clickable-chat-alerts` | `true` | Makes chat alerts interactive with hover tooltip and click-to-inspect. |
+| `notify-status-updates` | `true` | Notifies online staff in chat when a report status changes. |
+| `priorities` | `true` | Enables priorities, 24h auto-escalation, and the priority selector. |
+| `close-reasons` | `true` | Enables the Close With Reason menu. |
+| `comments` | `true` | Enables internal staff comments on reports. |
+| `teleport` | `true` | Enables local and cross-server teleport buttons in GUIs. |
+| `bulk-resolve` | `true` | Enables the *Resolve All* button in User Management. |
+| `allow-offline-reports` | `true` | Allows reporting cached offline players or players on other Bungee servers. |
+| `skinsrestorer` | `true` | Uses SkinsRestorer v15 for non-premium head textures. |
+| `cooldown` | `true` | Enables report cooldowns for non-bypass players. |
+| `duplicate-protection` | `true` | Prevents duplicate reports against the same target within the configured window. |
+| `preset-reasons-tab` | `true` | Suggests preset reasons in `/report <player> <tab>`. |
 
-### Otras secciones principales
-- `server-name` y `date-format`: nombre fallback del servidor y formato de fecha (`dd.MM.yyyy HH:mm:ss`).
-- `language`: idioma por defecto y detección automática de cliente.
-- `storage`: motor (`SQLITE` / `MYSQL`), credenciales, SSL y tamaño del pool.
-- `bungee`: activación de sincronización por canal de mensajes.
-- `reports`: cooldown, ventana de duplicados, auto-reporte, protección de bypass, límites de longitud, prioridad por defecto/permisos, umbrales de escalado 24h, categorías de ofensas y razones sugeridas.
-- `sounds`: activación y claves de sonido (`new-report`, `gui-click`, `status-change`, `error`).
-- `discord`: idioma de embeds, Webhook y Bot interactivo JDA.
+### Other Configuration Sections
+- `server-name` & `date-format`: fallback server name and timestamp format (`dd.MM.yyyy HH:mm:ss`).
+- `language`: default language and client locale auto-detection.
+- `storage`: engine selection (`SQLITE` / `MYSQL`), credentials, SSL, and pool size.
+- `bungee`: toggle cross-server plugin messaging.
+- `reports`: cooldowns, duplicate window, self-report toggle, bypass protection, reason length bounds, priority defaults/permissions, 24h escalation thresholds, offense keyword categories, and preset tab reasons.
+- `sounds`: enable/disable sounds and customize sound keys (`new-report`, `gui-click`, `status-change`, `error`).
+- `discord`: embed language, Webhook configuration, and JDA Bot settings.
 
 ---
 
-## 🏗️ Arquitectura del Proyecto
+## 🏗️ Project Architecture
 
 ```text
 SolarReports/
 ├── pom.xml
 └── src/main/
     ├── java/dev/eychro/solarReports/
-    │   ├── SolarReports.java               # Clase principal, ciclo de vida, alertas y caché de preferencias
+    │   ├── SolarReports.java               # Main plugin class, lifecycle, alerts, and preference cache
     │   ├── bungee/
-    │   │   └── BungeeBridge.java           # Mensajería BungeeCord/Velocity y teletransporte cross-server
+    │   │   └── BungeeBridge.java           # BungeeCord/Velocity messaging & cross-server teleportation
     │   ├── command/
-    │   │   └── ReportCommand.java          # Comando /report, subcomandos, validaciones y tab-complete
+    │   │   └── ReportCommand.java          # /report command, subcommands, validation, and tab-complete
     │   ├── discord/
-    │   │   └── DiscordService.java         # Integración dual: Webhook HTTP y Bot interactivo JDA 5
+    │   │   └── DiscordService.java         # Dual integration: HTTP Webhook & interactive JDA 5 Bot
     │   ├── gui/
-    │   │   ├── GuiManager.java             # Lógica de las 5 GUIs, eventos de inventario y prompts de chat
-    │   │   └── SolarGui.java               # Abstracción de InventoryHolder y utilidades de ítems
+    │   │   ├── GuiManager.java             # All 5 staff GUIs, inventory listeners, and chat prompts
+    │   │   └── SolarGui.java               # InventoryHolder wrapper and item builder utilities
     │   ├── i18n/
-    │   │   └── LanguageManager.java        # Carga de idiomas, conversor Legacy -> MiniMessage y helpers
+    │   │   └── LanguageManager.java        # Bundle loader, Legacy -> MiniMessage converter, and helpers
     │   ├── model/
-    │   │   ├── GlobalStats.java            # Contadores globales (abiertos, en progreso, 24h)
-    │   │   ├── OffenseType.java            # Categorías de infracción y clasificador por palabras clave
-    │   │   ├── QueueFilter.java            # Filtros de cola/estado
-    │   │   ├── Report.java                 # Record principal de reporte
-    │   │   ├── ReportComment.java          # Record de comentario interno
-    │   │   ├── ReportPriority.java         # Niveles de prioridad y escalado
-    │   │   ├── ReportStatus.java           # Estados del reporte y colores para Discord
-    │   │   ├── ReportedPlayerSummary.java  # Resumen agregado por jugador reportado
-    │   │   ├── SortMode.java               # Modos de ordenamiento de la cola
-    │   │   └── StaffPreferences.java       # Preferencias de idioma y notificaciones del staff
+    │   │   ├── GlobalStats.java            # Global counters (open, in progress, last 24h)
+    │   │   ├── OffenseType.java            # Offense categories and keyword classifier
+    │   │   ├── QueueFilter.java            # Queue/status filter enum
+    │   │   ├── Report.java                 # Core report record
+    │   │   ├── ReportComment.java          # Internal staff comment record
+    │   │   ├── ReportPriority.java         # Priority levels and 24h escalation logic
+    │   │   ├── ReportStatus.java           # Report lifecycle states and Discord embed colors
+    │   │   ├── ReportedPlayerSummary.java  # Aggregated per-player report summary
+    │   │   ├── SortMode.java               # Queue sorting modes
+    │   │   └── StaffPreferences.java       # Per-staff language and notification preferences
     │   ├── skin/
-    │   │   └── SkinService.java            # Resolución asíncrona de cabezas con SkinsRestorer v15 y caché
+    │   │   └── SkinService.java            # Async head texture resolver with SkinsRestorer v15 & cache
     │   └── storage/
-    │       └── StorageManager.java         # Persistencia asíncrona SQLite/MySQL con HikariCP
+    │       └── StorageManager.java         # Async SQLite/MySQL persistence via HikariCP
     └── resources/
-        ├── plugin.yml                      # Metadatos, comandos, permisos y librerías runtime
-        ├── config.yml                      # Configuración general y feature toggles
+        ├── plugin.yml                      # Plugin metadata, commands, permissions, and runtime libraries
+        ├── config.yml                      # General configuration and feature toggles
         └── messages/
-            ├── es.yml                      # Traducción al español
-            ├── en.yml                      # Traducción al inglés
-            ├── pt.yml                      # Traducción al portugués
-            └── fr.yml                      # Traducción al francés
+            ├── es.yml                      # Spanish translation
+            ├── en.yml                      # English translation
+            ├── pt.yml                      # Portuguese translation
+            └── fr.yml                      # French translation
 ```
 
 ---
 
-## 👤 Autor
+## 👤 Author
 
 - **eychro**
