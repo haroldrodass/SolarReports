@@ -1,0 +1,288 @@
+# SolarReports - Português (PT)
+# Suporta cores legacy (&c&l, &#FF5555) e MiniMessage (<red><bold>).
+# Deixe qualquer mensagem vazia ("") para desativá-la.
+
+prefix: "&c&lReport &8» &7"
+
+chat:
+  alert: "<prefix>&f<reporter> &7reportou &c<reported> &7por &f<reason>&7."
+  alert-hover: "&eServidor: &f<server>\n&ePrioridade: <priority>\n&eInfração: &d<offense>\n&eReports (24h): &b<count_24h>\n&eID: &7#<id>\n\n&a▸ Clique para inspecionar o report"
+  report-sent: "<prefix>&aSeu report contra &f<reported> &afoi enviado para a equipe. &7(#<id>)"
+  usage: "<prefix>&7Uso: &f/report <jogador> <motivo>"
+  history-usage: "<prefix>&7Uso: &f/report history <jogador>"
+  no-permission: "<prefix>&cVocê não tem permissão para fazer isso."
+  feature-disabled: "<prefix>&cEste recurso está desativado na configuração."
+  player-only: "<prefix>&cEste comando só pode ser usado por um jogador."
+  self-report: "<prefix>&cVocê não pode reportar a si mesmo."
+  player-protected: "<prefix>&cVocê não pode reportar este jogador."
+  player-not-found: "<prefix>&cJogador &f<target> &cnão encontrado."
+  no-history: "<prefix>&7O jogador &f<target> &7não possui reports registrados."
+  reason-too-short: "<prefix>&cO motivo é muito curto (mínimo <min> caracteres)."
+  reason-too-long: "<prefix>&cO motivo é muito longo (máximo <max> caracteres)."
+  cooldown: "<prefix>&cAguarde &f<seconds>s &cantes de enviar outro report."
+  duplicate: "<prefix>&cVocê já reportou &f<target> &crecentemente."
+  toggle-on: "<prefix>&aNotificações de reports &a&lATIVADAS&a."
+  toggle-off: "<prefix>&cNotificações de reports &c&lDESATIVADAS&c."
+  reloaded: "<prefix>&aConfiguração e idiomas recarregados com sucesso."
+  lang-changed: "<prefix>&aIdioma alterado para &f<lang>&a."
+  lang-usage: "<prefix>&7Idiomas disponíveis: &fes, en, pt, fr"
+  status-updated: "<prefix>&eReport &7#<id> &eatualizado para <status> &7por &f<handler>&7."
+  report-deleted: "<prefix>&cReport &7#<id> &cremovido."
+  bulk-resolved: "<prefix>&aTodos os reports abertos de &f<target> &aforam marcados como &a&lFECHADOS&a."
+  comment-prompt: "<prefix>&eDigite seu comentário no chat para o report &7#<id>&e. Digite &ccancel &epara cancelar."
+  comment-cancelled: "<prefix>&7Comentário cancelado."
+  comment-added: "<prefix>&aComentário adicionado ao report &7#<id>&a."
+  report-closed: "<prefix>&aReport &7#<id> &afechado (&f<close_reason>&a) e adicionado ao histórico."
+  close-reason-prompt: "<prefix>&eDigite um motivo personalizado de fechamento para o report &7#<id>&e. Digite &ccancel &epara cancelar."
+  close-reason-cancelled: "<prefix>&7Fechamento personalizado cancelado."
+  priority-updated: "<prefix>&ePrioridade do report &7#<id> &ealterada para <priority>&e."
+  teleporting-local: "<prefix>&aTeleportando para &f<target>&a..."
+  teleporting-server: "<prefix>&bConectando ao servidor &f<server> &bpara ir até &f<target>&b..."
+  target-offline: "<prefix>&c&f<target> &cnão está online neste servidor."
+  report-not-found: "<prefix>&cReport &7#<id> &cnão encontrado."
+  db-error: "<prefix>&cOcorreu um erro ao acessar o banco de dados."
+
+status:
+  OPEN: "&aABERTO"
+  WAITING: "&6AGUARDANDO"
+  IN_PROGRESS: "&eEM ANDAMENTO"
+  DONE: "&2FECHADO"
+  ARCHIVED: "&7ARQUIVADO"
+
+priority:
+  LOW: "&3Baixa"
+  NORMAL: "&7Normal"
+  HIGH: "&6&lALTA"
+  URGENT: "&c&lURGENTE"
+
+offense:
+  ALL: "TODAS"
+  CHEATING: "Cheating / Hacks"
+  TOXICITY: "Toxicidade"
+  SPAM: "Spam"
+  GRIEFING: "Griefing"
+  SCAMMING: "Golpe / Scam"
+  EXPLOITING: "Bugs / Exploits"
+  OTHER: "Outro"
+
+close-reason:
+  VERIFIED: "Verificado / Punido"
+  FALSE_REPORT: "Report Falso"
+  INSUFFICIENT_EVIDENCE: "Evidência Insuficiente"
+  CUSTOM: "Motivo Personalizado"
+
+sort:
+  NEWEST: "Mais recentes"
+  OLDEST: "Mais antigos"
+  PRIORITY: "Prioridade"
+  MOST_24H: "Mais reports (24h)"
+
+gui:
+  main-title-heads: "&8Fila de Reports &7| Jogadores (<page>/<max>)"
+  main-title-books: "&8Fila de Reports &7| Livros (<page>/<max>)"
+  user-title: "&8Gerenciamento: &d<player>"
+  player-books-title: "&8Histórico: &d<player> &7(<page>/<max>)"
+  detail-title: "&8Report &7#<id> &8- &c<player>"
+  close-title: "&8Fechar Report &7#<id>"
+
+  controls:
+    sort-name: "&6Ordenar: &f<mode>"
+    sort-lore:
+      - "&7Ordena por mais recentes, antigos,"
+      - "&7prioridade ou reports (24h)."
+      - ""
+      - "&e▸ Clique para alternar"
+    filter-name: "&bStatus: &f<filter>"
+    filter-queue: "&aFILA ATIVA"
+    filter-all: "TODOS"
+    filter-lore:
+      - "&7Alterna entre Fila Ativa, status"
+      - "&7específicos ou todos os reports."
+      - ""
+      - "&e▸ Clique para alternar"
+    offense-name: "&dTipo de Infração: &f<offense>"
+    offense-lore:
+      - "&7Filtra a fila por categoria"
+      - "&7de infração."
+      - ""
+      - "&e▸ Clique para filtrar"
+    stats-name: "&d&lResumo e Atualizar"
+    stats-lore:
+      - "&eAbertos: &a<open>"
+      - "&eEm Andamento: &6<in_progress>"
+      - "&eÚltimas 24h: &b<last_24h>"
+      - ""
+      - "&e▸ Clique para atualizar página"
+    lang-name: "&bIdioma: &f&l<lang>"
+    lang-lore:
+      - "&7Mude o idioma da interface"
+      - "&7e do chat com um único clique."
+      - "&8ES → EN → PT → FR"
+      - ""
+      - "&e▸ Clique para mudar idioma"
+    view-heads-name: "&aModo: &fJogadores (Cabeças)"
+    view-books-name: "&6Modo: &fTodos os Livros"
+    view-lore:
+      - "&7Alterna entre cabeças de jogadores"
+      - "&7ou cada report individual em livro."
+      - ""
+      - "&e▸ Clique para alternar modo"
+    notify-on-name: "&aNotificações: &a&lATIVADAS"
+    notify-off-name: "&cNotificações: &c&lDESATIVADAS"
+    notify-lore:
+      - "&7Receber alertas globais no chat"
+      - "&7quando um novo report chegar."
+      - ""
+      - "&e▸ Clique para alternar"
+    prev-page: "&e◀ Página anterior"
+    next-page: "&ePróxima página ▶"
+    back: "&c◀ Voltar"
+    empty-name: "&7Nenhum report encontrado"
+    empty-lore:
+      - "&8Tudo limpo por aqui."
+
+  player-head:
+    name: "&a👤 <player> <priority_badge>"
+    reason-line: "&8 • &b<reason>"
+    lore:
+      - "&eReports (24h): &b<count_24h>"
+      - "&eAbertos: &a<open_count> &8| &eTotal: &f<total_count>"
+      - "&eÚltimo servidor: &f<server>"
+      - "&eÚltimo report: &7<created>"
+      - ""
+      - "&eMotivos recentes:"
+      - "<reasons>"
+      - ""
+      - "&aClique Esquerdo &8→ &7Abrir gerenciamento"
+      - "&eClique Direito &8→ &7Ver reports como livros"
+
+  player-books:
+    head-name: "&d&l<player>"
+    head-lore:
+      - "&7Total de reports registrados: &f<total>"
+
+  report-book:
+    name: "&a👤 <reported> &7(#<id>)"
+    lore:
+      - "&eCriado: &7<created>"
+      - "&eStatus: <status>"
+      - "<priority_line>"
+      - "&eTipo: &d<offense>"
+      - "&eResponsável: &f<handler>"
+      - "&eServidor: &f<server>"
+      - ""
+      - "&eAutor: &b<reporter>"
+      - "&eReportado: &c<reported>"
+      - "&eReports (24h): &6<count_24h>"
+      - ""
+      - "&eMotivo: &b<reason>"
+      - "<close_reason_line>"
+      - "<comments_line>"
+      - ""
+      - "&aClique Esquerdo &8→ &7Abrir report"
+      - "&eClique do Meio &8→ &7Alterar status"
+      - "&cClique Direito &8→ &7Remover"
+    priority-label: "&ePrioridade: <priority>"
+    comments-label: "&eComentários: &f<comments>"
+
+  user-mgmt:
+    history-name: "&e&lHistórico de Reports"
+    history-lore:
+      - "&7Reports registrados para &f<player>&7: &b<total>"
+      - "&7Últimas 24 horas: &6<count_24h>"
+      - ""
+      - "&eClique para ver todos os reports (Livros)."
+    teleport-name: "&b&lTeleportar / Conectar"
+    teleport-lore:
+      - "&7Servidor: &f<server>"
+      - "&7Conecta automaticamente via BungeeCord"
+      - "&7se o jogador estiver em outro servidor."
+      - ""
+      - "&e▸ Clique para teleportar"
+    resolve-all-name: "&a&lResolver Todos"
+    resolve-all-lore:
+      - "&7Marca todos os reports abertos"
+      - "&7de &f<player> &7como &2FECHADOS&7."
+      - ""
+      - "&e▸ Clique para resolver todos"
+    latest-name: "&d&lÚltimo Report (#<id>)"
+    latest-lore:
+      - "&eMotivo: &b<reason>"
+      - "&ePor: &f<reporter>"
+      - "&eStatus: <status>"
+      - ""
+      - "&e▸ Clique para inspecionar"
+
+  detail:
+    claim-name: "&b&lAssumir Report"
+    claim-lore:
+      - "&7Define você como responsável e muda"
+      - "&7o status para &eEM ANDAMENTO&7."
+    waiting-name: "&6&lMarcar Aguardando"
+    progress-name: "&e&lMarcar Em Andamento"
+    done-name: "&a&lFechar Report"
+    done-lore:
+      - "&7Fecha escolhendo motivo: Verificado,"
+      - "&7Falso, Evidência Insuficiente ou Personalizado."
+      - "&e▸ Clique para fechar report"
+    done-simple-lore:
+      - "&7Marca este report como &2FECHADO&7."
+      - "&e▸ Clique para fechar report"
+    priority-name: "&6&lPrioridade: <priority>"
+    priority-lore:
+      - "&7Altera a prioridade deste report."
+      - "&8Baixa → Normal → Alta → Urgente"
+      - "&e▸ Clique para alternar prioridade"
+    archive-name: "&7&lArquivar Report"
+    close-reason-label: "&eFechado: &f<reason>"
+    comment-add-name: "&d&lAdicionar Comentário"
+    comment-add-lore:
+      - "&7Deixe uma nota interna para a equipe."
+      - "&e▸ Clique para digitar no chat"
+    comments-view-name: "&f&lComentários (<count>)"
+    comments-empty: "&7Nenhum comentário ainda."
+    comment-line: "&8[<time>] &b<author>&7: &f<content>"
+    delete-name: "&c&lExcluir Report"
+    delete-lore:
+      - "&7Exclui permanentemente este report."
+      - "&cEsta ação não pode ser desfeita."
+
+  close-menu:
+    verified-name: "&a&lVerificado / Punido"
+    verified-lore:
+      - "&7A infração foi confirmada e punida."
+      - "&e▸ Clique para fechar report"
+    false-name: "&c&lReport Falso"
+    false-lore:
+      - "&7O report é falso ou inválido."
+      - "&e▸ Clique para fechar report"
+    insufficient-name: "&6&lEvidência Insuficiente"
+    insufficient-lore:
+      - "&7Não há provas suficientes para punir."
+      - "&e▸ Clique para fechar report"
+    custom-name: "&b&lMotivo Personalizado"
+    custom-lore:
+      - "&7Digite um motivo personalizado no chat."
+      - "&e▸ Clique para digitar motivo"
+
+discord:
+  embed-title: "Report (#<id>) — <status>"
+  webhook-title: "Novo Report (#<id>)"
+  field-reporter: "Autor"
+  field-reported: "Reportado"
+  field-server: "Servidor"
+  field-priority: "Prioridade"
+  field-offense: "Tipo"
+  field-count-24h: "Reports (24h)"
+  field-comments: "Comentários"
+  field-handler: "Responsável"
+  field-status: "Status"
+  field-reason: "Motivo"
+  field-close-reason: "Motivo do fechamento"
+  btn-waiting: "Aguardando"
+  btn-progress: "Em Andamento"
+  btn-done: "Fechar (Verificado)"
+  btn-archive: "Arquivar"
+  btn-delete: "Excluir"
+  reply-no-permission: "Você não tem permissão para gerenciar reports."
+  reply-deleted: "Report #<id> excluído."

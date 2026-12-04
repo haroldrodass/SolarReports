@@ -1,0 +1,288 @@
+# SolarReports - English (EN)
+# Supports both legacy colors (&c&l, &#FF5555) and MiniMessage (<red><bold>).
+# Leave any message empty ("") to disable sending it.
+
+prefix: "&c&lReport &8» &7"
+
+chat:
+  alert: "<prefix>&f<reporter> &7reported &c<reported> &7for &f<reason>&7."
+  alert-hover: "&eServer: &f<server>\n&ePriority: <priority>\n&eOffense: &d<offense>\n&eReports (24h): &b<count_24h>\n&eID: &7#<id>\n\n&a▸ Click to inspect report"
+  report-sent: "<prefix>&aYour report against &f<reported> &ahas been submitted to staff. &7(#<id>)"
+  usage: "<prefix>&7Usage: &f/report <player> <reason>"
+  history-usage: "<prefix>&7Usage: &f/report history <player>"
+  no-permission: "<prefix>&cYou do not have permission to do that."
+  feature-disabled: "<prefix>&cThis feature is disabled in the configuration."
+  player-only: "<prefix>&cThis command can only be used by a player."
+  self-report: "<prefix>&cYou cannot report yourself."
+  player-protected: "<prefix>&cYou cannot report this player."
+  player-not-found: "<prefix>&cPlayer &f<target> &cwas not found."
+  no-history: "<prefix>&7Player &f<target> &7has no reports on record."
+  reason-too-short: "<prefix>&cReason is too short (minimum <min> characters)."
+  reason-too-long: "<prefix>&cReason is too long (maximum <max> characters)."
+  cooldown: "<prefix>&cPlease wait &f<seconds>s &cbefore submitting another report."
+  duplicate: "<prefix>&cYou already reported &f<target> &crecently."
+  toggle-on: "<prefix>&aReport notifications &a&lENABLED&a."
+  toggle-off: "<prefix>&cReport notifications &c&lDISABLED&c."
+  reloaded: "<prefix>&aConfiguration and language files reloaded."
+  lang-changed: "<prefix>&aLanguage switched to &f<lang>&a."
+  lang-usage: "<prefix>&7Available languages: &fes, en, pt, fr"
+  status-updated: "<prefix>&eReport &7#<id> &eupdated to <status> &7by &f<handler>&7."
+  report-deleted: "<prefix>&cReport &7#<id> &chas been removed."
+  bulk-resolved: "<prefix>&aAll open reports for &f<target> &awere marked as &a&lCLOSED&a."
+  comment-prompt: "<prefix>&eType your comment in chat for report &7#<id>&e. Type &ccancel &eto abort."
+  comment-cancelled: "<prefix>&7Comment cancelled."
+  comment-added: "<prefix>&aComment added to report &7#<id>&a."
+  report-closed: "<prefix>&aReport &7#<id> &aclosed (&f<close_reason>&a) and added to user history."
+  close-reason-prompt: "<prefix>&eType a custom close reason in chat for report &7#<id>&e. Type &ccancel &eto abort."
+  close-reason-cancelled: "<prefix>&7Custom close cancelled."
+  priority-updated: "<prefix>&eReport &7#<id> &epriority changed to <priority>&e."
+  teleporting-local: "<prefix>&aTeleporting to &f<target>&a..."
+  teleporting-server: "<prefix>&bConnecting to server &f<server> &bto reach &f<target>&b..."
+  target-offline: "<prefix>&c&f<target> &cis not online on this server."
+  report-not-found: "<prefix>&cReport &7#<id> &cwas not found."
+  db-error: "<prefix>&cA database error occurred while processing your request."
+
+status:
+  OPEN: "&aOPEN"
+  WAITING: "&6WAITING"
+  IN_PROGRESS: "&eIN PROGRESS"
+  DONE: "&2CLOSED"
+  ARCHIVED: "&7ARCHIVED"
+
+priority:
+  LOW: "&3Low"
+  NORMAL: "&7Normal"
+  HIGH: "&6&lHIGH"
+  URGENT: "&c&lURGENT"
+
+offense:
+  ALL: "ALL"
+  CHEATING: "Cheating"
+  TOXICITY: "Toxicity"
+  SPAM: "Spam"
+  GRIEFING: "Griefing"
+  SCAMMING: "Scamming"
+  EXPLOITING: "Exploiting"
+  OTHER: "Other"
+
+close-reason:
+  VERIFIED: "Verified / Struck Out"
+  FALSE_REPORT: "False Report"
+  INSUFFICIENT_EVIDENCE: "Insufficient Evidence"
+  CUSTOM: "Custom Reason"
+
+sort:
+  NEWEST: "Newest"
+  OLDEST: "Oldest"
+  PRIORITY: "Priority"
+  MOST_24H: "Most Reports (24h)"
+
+gui:
+  main-title-heads: "&8Report Queue &7| Players (<page>/<max>)"
+  main-title-books: "&8Report Queue &7| Books (<page>/<max>)"
+  user-title: "&8User Management: &d<player>"
+  player-books-title: "&8History: &d<player> &7(<page>/<max>)"
+  detail-title: "&8Report &7#<id> &8- &c<player>"
+  close-title: "&8Close Report &7#<id>"
+
+  controls:
+    sort-name: "&6Sort: &f<mode>"
+    sort-lore:
+      - "&7Sort by newest, oldest,"
+      - "&7priority, or reports (24h)."
+      - ""
+      - "&e▸ Click to cycle"
+    filter-name: "&bStatus: &f<filter>"
+    filter-queue: "&aACTIVE QUEUE"
+    filter-all: "ALL"
+    filter-lore:
+      - "&7Switch between Active Queue,"
+      - "&7specific statuses, or all reports."
+      - ""
+      - "&e▸ Click to cycle"
+    offense-name: "&dOffense Type: &f<offense>"
+    offense-lore:
+      - "&7Filter the queue by offense"
+      - "&7category."
+      - ""
+      - "&e▸ Click to filter"
+    stats-name: "&d&lOverview & Refresh"
+    stats-lore:
+      - "&eOpen: &a<open>"
+      - "&eIn Progress: &6<in_progress>"
+      - "&eLast 24h: &b<last_24h>"
+      - ""
+      - "&e▸ Click to refresh page"
+    lang-name: "&bLanguage: &f&l<lang>"
+    lang-lore:
+      - "&7Switch your UI and chat language"
+      - "&7with a single click."
+      - "&8ES → EN → PT → FR"
+      - ""
+      - "&e▸ Click to switch language"
+    view-heads-name: "&aView: &fPlayers (Heads)"
+    view-books-name: "&6View: &fAll Reports (Books)"
+    view-lore:
+      - "&7Switch between grouped player heads"
+      - "&7or individual report books."
+      - ""
+      - "&e▸ Click to toggle view"
+    notify-on-name: "&aNotifications: &a&lON"
+    notify-off-name: "&cNotifications: &c&lOFF"
+    notify-lore:
+      - "&7Receive global chat alerts"
+      - "&7when a new report arrives."
+      - ""
+      - "&e▸ Click to toggle"
+    prev-page: "&e◀ Previous Page"
+    next-page: "&eNext Page ▶"
+    back: "&c◀ Back"
+    empty-name: "&7No reports to display"
+    empty-lore:
+      - "&8Everything is clean here."
+
+  player-head:
+    name: "&a👤 <player> <priority_badge>"
+    reason-line: "&8 • &b<reason>"
+    lore:
+      - "&eReports (24h): &b<count_24h>"
+      - "&eOpen: &a<open_count> &8| &eTotal: &f<total_count>"
+      - "&eLast Server: &f<server>"
+      - "&eLast Report: &7<created>"
+      - ""
+      - "&eRecent Reasons:"
+      - "<reasons>"
+      - ""
+      - "&aLeft-Click &8→ &7Open User Management"
+      - "&eRight-Click &8→ &7View Reports as Books"
+
+  player-books:
+    head-name: "&d&l<player>"
+    head-lore:
+      - "&7Total reports on record: &f<total>"
+
+  report-book:
+    name: "&a👤 <reported> &7(#<id>)"
+    lore:
+      - "&eCreated: &7<created>"
+      - "&eStatus: <status>"
+      - "<priority_line>"
+      - "&eOffense: &d<offense>"
+      - "&eHandler: &f<handler>"
+      - "&eServer: &f<server>"
+      - ""
+      - "&eReporter: &b<reporter>"
+      - "&eReported: &c<reported>"
+      - "&eReports (24h): &6<count_24h>"
+      - ""
+      - "&eReason: &b<reason>"
+      - "<close_reason_line>"
+      - "<comments_line>"
+      - ""
+      - "&aLeft-Click &8→ &7Open report"
+      - "&eMiddle-Click &8→ &7Change Status"
+      - "&cRight-Click &8→ &7Remove"
+    priority-label: "&ePriority: <priority>"
+    comments-label: "&eComments: &f<comments>"
+
+  user-mgmt:
+    history-name: "&e&lReport History"
+    history-lore:
+      - "&7Reports on record for &f<player>&7: &b<total>"
+      - "&7Last 24 hours: &6<count_24h>"
+      - ""
+      - "&eClick to view all reports (Books)."
+    teleport-name: "&b&lTeleport / Connect"
+    teleport-lore:
+      - "&7Server: &f<server>"
+      - "&7Connects automatically via BungeeCord"
+      - "&7if the player is on another server."
+      - ""
+      - "&e▸ Click to teleport"
+    resolve-all-name: "&a&lResolve All"
+    resolve-all-lore:
+      - "&7Marks all open reports for"
+      - "&f<player> &7as &2CLOSED&7."
+      - ""
+      - "&e▸ Click to resolve all"
+    latest-name: "&d&lLatest Report (#<id>)"
+    latest-lore:
+      - "&eReason: &b<reason>"
+      - "&eBy: &f<reporter>"
+      - "&eStatus: <status>"
+      - ""
+      - "&e▸ Click to inspect"
+
+  detail:
+    claim-name: "&b&lClaim / Handle"
+    claim-lore:
+      - "&7Assigns you as handler and sets"
+      - "&7status to &eIN PROGRESS&7."
+    waiting-name: "&6&lSet as Waiting"
+    progress-name: "&e&lSet as In Progress"
+    done-name: "&a&lClose Report"
+    done-lore:
+      - "&7Close with a reason: Verified, False,"
+      - "&7Insufficient Evidence, or Custom."
+      - "&e▸ Click to close report"
+    done-simple-lore:
+      - "&7Marks this report as &2CLOSED&7."
+      - "&e▸ Click to close report"
+    priority-name: "&6&lPriority: <priority>"
+    priority-lore:
+      - "&7Change this report's priority."
+      - "&8Low → Normal → High → Urgent"
+      - "&e▸ Click to cycle priority"
+    archive-name: "&7&lArchive Report"
+    close-reason-label: "&eClosed: &f<reason>"
+    comment-add-name: "&d&lAdd Comment"
+    comment-add-lore:
+      - "&7Leave an internal note for staff."
+      - "&e▸ Click to type in chat"
+    comments-view-name: "&f&lComments (<count>)"
+    comments-empty: "&7No comments yet."
+    comment-line: "&8[<time>] &b<author>&7: &f<content>"
+    delete-name: "&c&lDelete Report"
+    delete-lore:
+      - "&7Permanently deletes this report."
+      - "&cThis action cannot be undone."
+
+  close-menu:
+    verified-name: "&a&lVerified / Struck Out"
+    verified-lore:
+      - "&7The offense was confirmed and handled."
+      - "&e▸ Click to close report"
+    false-name: "&c&lFalse Report"
+    false-lore:
+      - "&7The report is false or invalid."
+      - "&e▸ Click to close report"
+    insufficient-name: "&6&lInsufficient Evidence"
+    insufficient-lore:
+      - "&7Not enough proof to take action."
+      - "&e▸ Click to close report"
+    custom-name: "&b&lCustom Reason"
+    custom-lore:
+      - "&7Type a custom close reason in chat."
+      - "&e▸ Click to enter reason"
+
+discord:
+  embed-title: "Report (#<id>) — <status>"
+  webhook-title: "New Report (#<id>)"
+  field-reporter: "Reporter"
+  field-reported: "Reported"
+  field-server: "Server"
+  field-priority: "Priority"
+  field-offense: "Offense"
+  field-count-24h: "Reports (24h)"
+  field-comments: "Comments"
+  field-handler: "Handler"
+  field-status: "Status"
+  field-reason: "Reason"
+  field-close-reason: "Close Reason"
+  btn-waiting: "Set as Waiting"
+  btn-progress: "Set as In Progress"
+  btn-done: "Close (Verified)"
+  btn-archive: "Archive"
+  btn-delete: "Delete"
+  reply-no-permission: "You do not have permission to manage reports."
+  reply-deleted: "Report #<id> deleted."

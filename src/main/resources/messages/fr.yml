@@ -1,0 +1,288 @@
+# SolarReports - Français (FR)
+# Prend en charge les codes legacy (&c&l, &#FF5555) et MiniMessage (<red><bold>).
+# Laissez un message vide ("") pour le désactiver.
+
+prefix: "&c&lReport &8» &7"
+
+chat:
+  alert: "<prefix>&f<reporter> &7a signalé &c<reported> &7pour &f<reason>&7."
+  alert-hover: "&eServeur : &f<server>\n&ePriorité : <priority>\n&eInfraction : &d<offense>\n&eSignalements (24h) : &b<count_24h>\n&eID : &7#<id>\n\n&a▸ Cliquez pour inspecter"
+  report-sent: "<prefix>&aVotre signalement contre &f<reported> &aa été envoyé au staff. &7(#<id>)"
+  usage: "<prefix>&7Utilisation : &f/report <joueur> <raison>"
+  history-usage: "<prefix>&7Utilisation : &f/report history <joueur>"
+  no-permission: "<prefix>&cVous n'avez pas la permission de faire cela."
+  feature-disabled: "<prefix>&cCette fonctionnalité est désactivée dans la configuration."
+  player-only: "<prefix>&cCette commande est réservée aux joueurs."
+  self-report: "<prefix>&cVous ne pouvez pas vous signaler vous-même."
+  player-protected: "<prefix>&cVous ne pouvez pas signaler ce joueur."
+  player-not-found: "<prefix>&cLe joueur &f<target> &cest introuvable."
+  no-history: "<prefix>&7Le joueur &f<target> &7n'a aucun signalement enregistré."
+  reason-too-short: "<prefix>&cLa raison est trop courte (minimum <min> caractères)."
+  reason-too-long: "<prefix>&cLa raison est trop longue (maximum <max> caractères)."
+  cooldown: "<prefix>&cVeuillez patienter &f<seconds>s &cavant d'envoyer un autre signalement."
+  duplicate: "<prefix>&cVous avez déjà signalé &f<target> &crécemment."
+  toggle-on: "<prefix>&aNotifications de signalements &a&lACTIVÉES&a."
+  toggle-off: "<prefix>&cNotifications de signalements &c&lDÉSACTIVÉES&c."
+  reloaded: "<prefix>&aConfiguration et langues rechargées avec succès."
+  lang-changed: "<prefix>&aLangue définie sur &f<lang>&a."
+  lang-usage: "<prefix>&7Langues disponibles : &fes, en, pt, fr"
+  status-updated: "<prefix>&eSignalement &7#<id> &epassé en <status> &7par &f<handler>&7."
+  report-deleted: "<prefix>&cSignalement &7#<id> &csupprimé."
+  bulk-resolved: "<prefix>&aTous les signalements ouverts de &f<target> &aont été marqués comme &a&lFERMÉS&a."
+  comment-prompt: "<prefix>&eTapez votre commentaire dans le chat pour le signalement &7#<id>&e. Tapez &ccancel &epour annuler."
+  comment-cancelled: "<prefix>&7Commentaire annulé."
+  comment-added: "<prefix>&aCommentaire ajouté au signalement &7#<id>&a."
+  report-closed: "<prefix>&aSignalement &7#<id> &afermé (&f<close_reason>&a) et ajouté à l'historique."
+  close-reason-prompt: "<prefix>&eTapez un motif personnalisé de fermeture pour le signalement &7#<id>&e. Tapez &ccancel &epour annuler."
+  close-reason-cancelled: "<prefix>&7Fermeture personnalisée annulée."
+  priority-updated: "<prefix>&ePriorité du signalement &7#<id> &echangée en <priority>&e."
+  teleporting-local: "<prefix>&aTéléportation vers &f<target>&a..."
+  teleporting-server: "<prefix>&bConnexion au serveur &f<server> &bpour rejoindre &f<target>&b..."
+  target-offline: "<prefix>&c&f<target> &cn'est pas en ligne sur ce serveur."
+  report-not-found: "<prefix>&cSignalement &7#<id> &cintrouvable."
+  db-error: "<prefix>&cUne erreur de base de données s'est produite."
+
+status:
+  OPEN: "&aOUVERT"
+  WAITING: "&6EN ATTENTE"
+  IN_PROGRESS: "&eEN COURS"
+  DONE: "&2FERMÉ"
+  ARCHIVED: "&7ARCHIVÉ"
+
+priority:
+  LOW: "&3Basse"
+  NORMAL: "&7Normale"
+  HIGH: "&6&lHAUTE"
+  URGENT: "&c&lURGENT"
+
+offense:
+  ALL: "TOUTES"
+  CHEATING: "Triche / Cheating"
+  TOXICITY: "Toxicité"
+  SPAM: "Spam"
+  GRIEFING: "Griefing"
+  SCAMMING: "Arnaque"
+  EXPLOITING: "Bugs / Exploits"
+  OTHER: "Autre"
+
+close-reason:
+  VERIFIED: "Vérifié / Sanctionné"
+  FALSE_REPORT: "Faux Signalement"
+  INSUFFICIENT_EVIDENCE: "Preuves Insuffisantes"
+  CUSTOM: "Motif Personnalisé"
+
+sort:
+  NEWEST: "Plus récents"
+  OLDEST: "Plus anciens"
+  PRIORITY: "Priorité"
+  MOST_24H: "Plus signalés (24h)"
+
+gui:
+  main-title-heads: "&8File de Signalements &7| Joueurs (<page>/<max>)"
+  main-title-books: "&8File de Signalements &7| Livres (<page>/<max>)"
+  user-title: "&8Gestion : &d<player>"
+  player-books-title: "&8Historique : &d<player> &7(<page>/<max>)"
+  detail-title: "&8Signalement &7#<id> &8- &c<player>"
+  close-title: "&8Fermer le Signalement &7#<id>"
+
+  controls:
+    sort-name: "&6Trier : &f<mode>"
+    sort-lore:
+      - "&7Trie par plus récents, anciens,"
+      - "&7priorité ou signalements (24h)."
+      - ""
+      - "&e▸ Cliquez pour changer"
+    filter-name: "&bStatut : &f<filter>"
+    filter-queue: "&aFILE ACTIVE"
+    filter-all: "TOUS"
+    filter-lore:
+      - "&7Bascule entre File Active, statuts"
+      - "&7individuels ou tous les signalements."
+      - ""
+      - "&e▸ Cliquez pour changer"
+    offense-name: "&dType d'infraction : &f<offense>"
+    offense-lore:
+      - "&7Filtre la file par catégorie"
+      - "&7d'infraction."
+      - ""
+      - "&e▸ Cliquez pour filtrer"
+    stats-name: "&d&lAperçu et Actualiser"
+    stats-lore:
+      - "&eOuverts : &a<open>"
+      - "&eEn cours : &6<in_progress>"
+      - "&eDernières 24h : &b<last_24h>"
+      - ""
+      - "&e▸ Cliquez pour actualiser la page"
+    lang-name: "&bLangue : &f&l<lang>"
+    lang-lore:
+      - "&7Changez la langue de l'interface"
+      - "&7et du chat en un seul clic."
+      - "&8ES → EN → PT → FR"
+      - ""
+      - "&e▸ Cliquez pour changer de langue"
+    view-heads-name: "&aVue : &fJoueurs (Têtes)"
+    view-books-name: "&6Vue : &fTous les Livres"
+    view-lore:
+      - "&7Bascule entre les têtes de joueurs"
+      - "&7ou chaque signalement en livre."
+      - ""
+      - "&e▸ Cliquez pour changer de vue"
+    notify-on-name: "&aNotifications : &a&lACTIVÉES"
+    notify-off-name: "&cNotifications : &c&lDÉSACTIVÉES"
+    notify-lore:
+      - "&7Recevoir les alertes globales dans"
+      - "&7le chat lors d'un nouveau signalement."
+      - ""
+      - "&e▸ Cliquez pour basculer"
+    prev-page: "&e◀ Page précédente"
+    next-page: "&ePage suivante ▶"
+    back: "&c◀ Retour"
+    empty-name: "&7Aucun signalement à afficher"
+    empty-lore:
+      - "&8Tout est propre ici."
+
+  player-head:
+    name: "&a👤 <player> <priority_badge>"
+    reason-line: "&8 • &b<reason>"
+    lore:
+      - "&eSignalements (24h) : &b<count_24h>"
+      - "&eOuverts : &a<open_count> &8| &eTotal : &f<total_count>"
+      - "&eDernier serveur : &f<server>"
+      - "&eDernier signalement : &7<created>"
+      - ""
+      - "&eRaisons récentes :"
+      - "<reasons>"
+      - ""
+      - "&aClic Gauche &8→ &7Ouvrir la gestion du joueur"
+      - "&eClic Droit &8→ &7Voir les signalements en livres"
+
+  player-books:
+    head-name: "&d&l<player>"
+    head-lore:
+      - "&7Total des signalements enregistrés : &f<total>"
+
+  report-book:
+    name: "&a👤 <reported> &7(#<id>)"
+    lore:
+      - "&eCréé : &7<created>"
+      - "&eStatut : <status>"
+      - "<priority_line>"
+      - "&eType : &d<offense>"
+      - "&eTraité par : &f<handler>"
+      - "&eServeur : &f<server>"
+      - ""
+      - "&eAuteur : &b<reporter>"
+      - "&eSignalé : &c<reported>"
+      - "&eSignalements (24h) : &6<count_24h>"
+      - ""
+      - "&eRaison : &b<reason>"
+      - "<close_reason_line>"
+      - "<comments_line>"
+      - ""
+      - "&aClic Gauche &8→ &7Ouvrir le signalement"
+      - "&eClic Molette &8→ &7Changer le statut"
+      - "&cClic Droit &8→ &7Supprimer"
+    priority-label: "&ePriorité : <priority>"
+    comments-label: "&eCommentaires : &f<comments>"
+
+  user-mgmt:
+    history-name: "&e&lHistorique des Signalements"
+    history-lore:
+      - "&7Signalements enregistrés pour &f<player>&7 : &b<total>"
+      - "&7Dernières 24 heures : &6<count_24h>"
+      - ""
+      - "&eCliquez pour voir tous les signalements (Livres)."
+    teleport-name: "&b&lTéléporter / Connecter"
+    teleport-lore:
+      - "&7Serveur : &f<server>"
+      - "&7Connecte automatiquement via BungeeCord"
+      - "&7si le joueur est sur un autre serveur."
+      - ""
+      - "&e▸ Cliquez pour téléporter"
+    resolve-all-name: "&a&lTout Résoudre"
+    resolve-all-lore:
+      - "&7Marque tous les signalements ouverts"
+      - "&7de &f<player> &7comme &2FERMÉS&7."
+      - ""
+      - "&e▸ Cliquez pour tout résoudre"
+    latest-name: "&d&lDernier Signalement (#<id>)"
+    latest-lore:
+      - "&eRaison : &b<reason>"
+      - "&ePar : &f<reporter>"
+      - "&eStatut : <status>"
+      - ""
+      - "&e▸ Cliquez pour inspecter"
+
+  detail:
+    claim-name: "&b&lPrendre en Charge"
+    claim-lore:
+      - "&7Vous assigne comme responsable et"
+      - "&7passe le statut en &eEN COURS&7."
+    waiting-name: "&6&lMettre En Attente"
+    progress-name: "&e&lMettre En Cours"
+    done-name: "&a&lFermer le Signalement"
+    done-lore:
+      - "&7Fermer avec un motif : Vérifié,"
+      - "&7Faux, Preuves insuffisantes ou Personnalisé."
+      - "&e▸ Cliquez pour fermer"
+    done-simple-lore:
+      - "&7Marque ce signalement comme &2FERMÉ&7."
+      - "&e▸ Cliquez pour fermer"
+    priority-name: "&6&lPriorité : <priority>"
+    priority-lore:
+      - "&7Modifie la priorité de ce signalement."
+      - "&8Basse → Normale → Haute → Urgent"
+      - "&e▸ Cliquez pour changer"
+    archive-name: "&7&lArchiver"
+    close-reason-label: "&eFermeture : &f<reason>"
+    comment-add-name: "&d&lAjouter un Commentaire"
+    comment-add-lore:
+      - "&7Laisse une note interne pour le staff."
+      - "&e▸ Cliquez pour écrire dans le chat"
+    comments-view-name: "&f&lCommentaires (<count>)"
+    comments-empty: "&7Aucun commentaire pour le moment."
+    comment-line: "&8[<time>] &b<author>&7: &f<content>"
+    delete-name: "&c&lSupprimer le Signalement"
+    delete-lore:
+      - "&7Supprime définitivement ce signalement."
+      - "&cCette action est irréversible."
+
+  close-menu:
+    verified-name: "&a&lVérifié / Sanctionné"
+    verified-lore:
+      - "&7L'infraction a été confirmée et traitée."
+      - "&e▸ Cliquez pour fermer"
+    false-name: "&c&lFaux Signalement"
+    false-lore:
+      - "&7Le signalement est faux ou invalide."
+      - "&e▸ Cliquez pour fermer"
+    insufficient-name: "&6&lPreuves Insuffisantes"
+    insufficient-lore:
+      - "&7Pas assez de preuves pour sanctionner."
+      - "&e▸ Cliquez pour fermer"
+    custom-name: "&b&lMotif Personnalisé"
+    custom-lore:
+      - "&7Tapez un motif personnalisé dans le chat."
+      - "&e▸ Cliquez pour saisir un motif"
+
+discord:
+  embed-title: "Signalement (#<id>) — <status>"
+  webhook-title: "Nouveau Signalement (#<id>)"
+  field-reporter: "Auteur"
+  field-reported: "Signalé"
+  field-server: "Serveur"
+  field-priority: "Priorité"
+  field-offense: "Type"
+  field-count-24h: "Signalements (24h)"
+  field-comments: "Commentaires"
+  field-handler: "Responsable"
+  field-status: "Statut"
+  field-reason: "Raison"
+  field-close-reason: "Motif de fermeture"
+  btn-waiting: "En Attente"
+  btn-progress: "En Cours"
+  btn-done: "Fermer (Vérifié)"
+  btn-archive: "Archiver"
+  btn-delete: "Supprimer"
+  reply-no-permission: "Vous n'avez pas la permission de gérer les signalements."
+  reply-deleted: "Signalement #<id> supprimé."
