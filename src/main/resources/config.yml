@@ -1,0 +1,157 @@
+# ==============================================================
+#                   SolarReports Configuration
+# ==============================================================
+# Every feature below can be enabled (true) or disabled (false).
+# Messages can be customized in plugins/SolarReports/messages/
+# (es.yml, en.yml, pt.yml, fr.yml) using EITHER legacy colors
+# (&c&l, &#FF5555) OR MiniMessage (<red><bold>, <gradient:...>).
+# Leave any message empty ("") to disable sending that message.
+# ==============================================================
+
+# Fallback server name (automatically updated from BungeeCord if enabled)
+server-name: "Survival"
+
+# Date/time format displayed in GUIs and comments
+date-format: "dd.MM.yyyy HH:mm:ss"
+
+# ==============================================================
+#                     FEATURE TOGGLES
+# ==============================================================
+features:
+  # Allow staff to open the Reports GUI with /report
+  staff-gui: true
+  # Default view when opening /report: "HEADS" (grouped by player) or "BOOKS" (all reports)
+  default-view: "HEADS"
+  # Show the View Mode switch button (Heads <-> Books) in the GUI
+  view-mode-toggle: true
+  # Allow sorting the queue (Priority, Newest, Oldest, Most 24h)
+  sorting: true
+  # Allow filtering by offense category (Cheating, Toxicity, etc.)
+  offense-filter: true
+  # Allow filtering by queue/status (Active Queue, Open, Waiting, In Progress, Closed, Archived, All)
+  status-filter: true
+  # Show the Global Overview & Refresh button in the GUI
+  stats-refresh-button: true
+  # Show the one-click Language Selector in the GUI and enable /report lang
+  language-selector: true
+  # Allow staff to toggle report alerts (/report toggle & GUI button)
+  notification-toggle: true
+  # Send chat alerts to online staff when a new report is submitted
+  chat-alerts: true
+  # Make chat alerts interactive (hover tooltip + click to open report)
+  clickable-chat-alerts: true
+  # Notify online staff in chat when a report status is changed
+  notify-status-updates: true
+  # Enable priority system (auto-assign by rank permission + 24h escalation + GUI selector)
+  priorities: true
+  # Enable Close With Reason menu (Verified, False, Insufficient Evidence, Custom)
+  close-reasons: true
+  # Enable internal staff comments on reports
+  comments: true
+  # Enable teleport / BungeeCord cross-server connect button in GUIs
+  teleport: true
+  # Enable "Resolve All" bulk button in User Management GUI
+  bulk-resolve: true
+  # Allow reporting offline players (cached on server or online on another Bungee server)
+  allow-offline-reports: true
+  # Use SkinsRestorer API for non-premium (cracked) player head textures
+  skinsrestorer: true
+  # Enable report cooldown for non-bypass players
+  cooldown: true
+  # Prevent reporting the same player repeatedly within duplicate-window-seconds
+  duplicate-protection: true
+  # Suggest preset reasons in /report <player> <tab>
+  preset-reasons-tab: true
+
+language:
+  # Default language: es, en, pt, fr
+  default: "es"
+  # Automatically match the player's Minecraft client language (es/en/pt/fr)
+  # if they haven't chosen a manual language
+  auto-detect-client: true
+
+storage:
+  # Supported types: SQLITE (single server), MYSQL (recommended for BungeeCord networks)
+  type: "SQLITE"
+  sqlite-file: "reports.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "solarreports"
+    username: "root"
+    password: ""
+    use-ssl: false
+    pool-size: 10
+
+bungee:
+  # Enable BungeeCord / Velocity (bungee-plugin-message-channel) cross-server sync
+  enabled: true
+
+reports:
+  # Cooldown in seconds between reports for normal players
+  cooldown-seconds: 60
+  # Prevent the same player from reporting the same target again within X seconds
+  duplicate-window-seconds: 300
+  # Allow players to report themselves (useful for testing)
+  allow-self-report: false
+  # Protect players with solarreports.bypass from being reported
+  protect-bypass-players: false
+  min-reason-length: 3
+  max-reason-length: 120
+  # Priority assignment:
+  # Auto-assigned by reporter permission (solarreports.priority.urgent / high / normal / low)
+  # and escalated automatically if the reported player exceeds 24h thresholds.
+  priority:
+    default: "NORMAL"
+    auto-assign-by-permission: true
+  escalation:
+    enabled: true
+    high-threshold: 3
+    urgent-threshold: 5
+  # Offense categories used to classify reports and filter the queue
+  offense-categories:
+    CHEATING: ["cheat", "hack", "killaura", "fly", "speed", "xray", "aimbot", "reach", "autoclick"]
+    TOXICITY: ["toxic", "insult", "harass", "racism", "abuse", "threat"]
+    SPAM: ["spam", "flood", "ad", "advert", "ip"]
+    GRIEFING: ["grief", "troll", "steal", "trap"]
+    SCAMMING: ["scam", "fraud", "estafa"]
+    EXPLOITING: ["bug", "exploit", "dupe", "glitch"]
+  # Suggested reasons in /report <player> <tab>
+  preset-reasons:
+    - "Cheating"
+    - "KillAura"
+    - "Fly"
+    - "Toxicity"
+    - "Spam"
+    - "Scamming"
+    - "Griefing"
+    - "BugAbuse"
+
+sounds:
+  enabled: true
+  new-report: "entity.experience_orb.pickup"
+  gui-click: "ui.button.click"
+  status-change: "block.note_block.pling"
+  error: "entity.villager.no"
+
+discord:
+  # Language used for Discord embeds and buttons: es, en, pt, fr
+  language: "es"
+  # Option 1: Simple Discord Webhook (no bot required, sends rich embeds)
+  webhook:
+    enabled: false
+    url: "https://discord.com/api/webhooks/YOUR_ID/YOUR_TOKEN"
+    username: "SolarReports"
+    avatar-url: ""
+
+  # Option 2: Interactive Discord Bot (JDA) with real buttons
+  bot:
+    enabled: false
+    token: "YOUR_BOT_TOKEN"
+    channel-id: "YOUR_CHANNEL_ID"
+    # Optional: restrict Discord button clicks to a specific role ID (leave empty for any member)
+    staff-role-id: ""
+    # Enable interactive buttons under the embed
+    buttons-enabled: true
+    # Footer branding
+    footer-text: "SolarReports"

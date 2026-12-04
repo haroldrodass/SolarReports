@@ -1,0 +1,74 @@
+name: SolarReports
+version: '${version}'
+main: dev.eychro.solarReports.SolarReports
+api-version: '26.3'
+load: POSTWORLD
+description: Global BungeeCord player report system with clean staff GUIs, SkinsRestorer support, multi-language, and Discord integration.
+authors: [eychro]
+softdepend: [SkinsRestorer]
+
+libraries:
+  - com.zaxxer:HikariCP:6.2.1
+  - org.xerial:sqlite-jdbc:3.47.2.0
+  - com.mysql:mysql-connector-j:9.1.0
+  - net.dv8tion:JDA:5.0.1
+
+commands:
+  report:
+    description: Report a player or open the staff Reports GUI.
+    usage: /report <player> <reason>
+    aliases: [reports, rep]
+
+permissions:
+  solarreports.report:
+    description: Allows players to submit reports.
+    default: true
+  solarreports.staff:
+    description: Allows staff to open the Reports GUI and view report history.
+    default: op
+  solarreports.notify:
+    description: Allows staff to receive real-time report notifications.
+    default: op
+  solarreports.toggle:
+    description: Allows staff to toggle report notifications on or off.
+    default: op
+  solarreports.manage:
+    description: Allows staff to claim, change status, and add comments to reports.
+    default: op
+  solarreports.delete:
+    description: Allows staff to permanently delete reports.
+    default: op
+  solarreports.teleport:
+    description: Allows staff to teleport to reported players (same server or cross-server).
+    default: op
+  solarreports.bypass:
+    description: Bypasses report cooldowns and protects from being reported (if configured).
+    default: op
+  solarreports.admin:
+    description: Allows reloading configuration and administrative actions.
+    default: op
+  solarreports.priority.low:
+    description: Assigns LOW priority to reports submitted by this player.
+    default: false
+  solarreports.priority.normal:
+    description: Assigns NORMAL priority to reports submitted by this player.
+    default: false
+  solarreports.priority.high:
+    description: Assigns HIGH priority to reports submitted by this player (e.g. VIP/Media).
+    default: false
+  solarreports.priority.urgent:
+    description: Assigns URGENT priority to reports submitted by this player.
+    default: false
+  solarreports.*:
+    description: Grants all SolarReports permissions.
+    default: op
+    children:
+      solarreports.report: true
+      solarreports.staff: true
+      solarreports.notify: true
+      solarreports.toggle: true
+      solarreports.manage: true
+      solarreports.delete: true
+      solarreports.teleport: true
+      solarreports.bypass: true
+      solarreports.admin: true
