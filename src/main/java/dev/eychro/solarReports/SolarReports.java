@@ -82,7 +82,9 @@ public final class SolarReports extends JavaPlugin implements Listener {
             loadPreferences(p.getUniqueId());
         }
 
-        getLogger().info("SolarReports enabled! (Server: " + bungeeBridge.getCurrentServerName()
+        getLogger().info("SolarReports v" + getPluginMeta().getVersion() + " enabled! (MC: "
+                + Bukkit.getMinecraftVersion()
+                + ", Server: " + bungeeBridge.getCurrentServerName()
                 + ", Bungee: " + bungeeBridge.isEnabled()
                 + ", SkinsRestorer: " + skinService.isSkinsRestorerAvailable() + ")");
     }

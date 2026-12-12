@@ -74,7 +74,7 @@ A global player reporting system for **Paper** and **BungeeCord / Velocity** net
 | Component | Version / Details |
 | --- | --- |
 | **Java** | Java 25 |
-| **Server** | Paper `26.3+` (API `26.3`) |
+| **Server** | Paper `26.3` – `26.4` (compiled against Paper `26.4` API, minimum `api-version: 26.3`) |
 | **Build Tool** | Apache Maven |
 | **Proxy (Optional)** | BungeeCord or Velocity (with `bungee-plugin-message-channel` enabled) |
 | **Skins (Optional)** | SkinsRestorer `15.12.6+` (`softdepend`) |
@@ -100,11 +100,11 @@ cd SolarReports
 mvn clean package
 ```
 
-The compiled plugin JAR will be generated at `target/SolarReports-1.0.0.jar`.
+The compiled plugin JAR will be generated at `target/SolarReports-1.1.0.jar`.
 
 ### Server Setup
 
-1. Drop `SolarReports-1.0.0.jar` into the `plugins/` directory of each Paper server.
+1. Drop `SolarReports-1.1.0.jar` into the `plugins/` directory of each Paper server.
 2. Start the server once to generate `plugins/SolarReports/config.yml` and `plugins/SolarReports/messages/{es,en,pt,fr}.yml`.
 3. Configure storage:
    - **Single server:** keep `storage.type: "SQLITE"` (default).

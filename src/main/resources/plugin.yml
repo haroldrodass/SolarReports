@@ -1,6 +1,7 @@
 name: SolarReports
 version: '${version}'
 main: dev.eychro.solarReports.SolarReports
+# Minimum API version 26.3 - natively compatible with Paper 26.3 and Paper 26.4+
 api-version: '26.3'
 load: POSTWORLD
 description: Global BungeeCord player report system with clean staff GUIs, SkinsRestorer support, multi-language, and Discord integration.
